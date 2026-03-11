@@ -1,15 +1,8 @@
 export const getTrendingGifs = async () => {
   try {
-    const response = await fetch("/api/gifs"); // server handles the API key
-
-    if (!response.ok) {
-      throw new Error(
-        `Fetch failed with status - ${response.status}, ${response.statusText}`,
-      );
-    }
-
+    const response = await fetch("/api/gifs");
+    if (!response.ok) throw new Error(`Fetch failed: ${response.status}`);
     const responseData = await response.json();
-
     return { data: responseData, error: null };
   } catch (error) {
     console.warn(error);
@@ -19,16 +12,11 @@ export const getTrendingGifs = async () => {
 
 export const getGifsBySearch = async (searchTerm) => {
   try {
-    const response = await fetch(`/api/gifs?search=${searchTerm}`); // server handles the API key
-
-    if (!response.ok) {
-      throw new Error(
-        `Fetch failed with status - ${response.status}, ${response.statusText}`,
-      );
-    }
-
+    const response = await fetch(
+      `/api/gifs?search=${encodeURIComponent(searchTerm)}`,
+    );
+    if (!response.ok) throw new Error(`Fetch failed: ${response.status}`);
     const responseData = await response.json();
-
     return { data: responseData, error: null };
   } catch (error) {
     console.warn(error);
